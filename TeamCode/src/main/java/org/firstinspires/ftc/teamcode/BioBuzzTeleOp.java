@@ -113,7 +113,7 @@ public abstract class BioBuzzTeleOp extends LinearOpMode {
     private static final String TURRET_SERVO_RIGHT_NAME = "servo5B";
     private static final String TURRET_SERVO_LEFT_NAME = "servo0B";
     // The left servo is not plugged in yet, so it stays OFF. Set this to true once it's wired.
-    private static final boolean USE_LEFT_TURRET_SERVO = false;
+    private static final boolean USE_LEFT_TURRET_SERVO = true;
     // TODO: flip if a positive angle moves the shooter to the LEFT. This flips both servos.
     private static final boolean TURRET_REVERSED = false;
     // The two servos sit on opposite sides of the ring, so one usually needs reversing to
@@ -170,7 +170,7 @@ public abstract class BioBuzzTeleOp extends LinearOpMode {
     private static final DcMotorSimple.Direction INNER_SHOOTER_DIR = DcMotorSimple.Direction.REVERSE;
     private static final DcMotorSimple.Direction OUTER_SHOOTER_DIR = DcMotorSimple.Direction.FORWARD;
     // The outer shooter motor is loose right now, so it is switched OFF. Set to true to use it.
-    private static final boolean USE_OUTER_SHOOTER = false;
+    private static final boolean USE_OUTER_SHOOTER = true;
     // Encoder ticks per flywheel revolution (motor CPR x any gear ratio to the wheel).
     // TODO: bare goBILDA 5203 = 28. Look up your exact motor and ratio.
     private static final double SHOOTER_TICKS_PER_REV = 28.0;
