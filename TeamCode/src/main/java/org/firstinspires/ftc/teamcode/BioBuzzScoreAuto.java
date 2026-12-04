@@ -184,6 +184,7 @@ public abstract class BioBuzzScoreAuto extends OpMode {
         follower.setPose(startPose());
         follower.update();
         setTurretAngle(0.0);   // the turret must physically be straight ahead at INIT
+        PanelsView.init();
     }
 
     @Override
@@ -210,6 +211,8 @@ public abstract class BioBuzzScoreAuto extends OpMode {
         telemetry.addData("Shooter", shooterEnabled ? "ON (B to turn off)" : "OFF - drive only (B to turn on)");
         telemetry.addData("Left turret servo", USE_LEFT_TURRET_SERVO ? "ON" : "off (right only)");
         telemetry.addData("Turret servo", turretRight != null ? "found" : "NOT FOUND (servo5B)");
+        telemetry.addData("Panels field view", PanelsView.status());
+        drawField(follower.pose());
         telemetry.addLine("Against your wall, centered on Y=72, facing in, holding 4 preloads.");
         telemetry.addLine("Turret straight ahead. Pose above should match Start.");
         telemetry.update();
@@ -268,6 +271,8 @@ public abstract class BioBuzzScoreAuto extends OpMode {
                 driveMotors[0].getPower(), driveMotors[1].getPower(),
                 driveMotors[2].getPower(), driveMotors[3].getPower());
         telemetry.addData("Distance to path end", "%.1f in", follower.distanceToEndpoint());
+        telemetry.addData("Panels field view", PanelsView.status());
+        drawField(pose);
         telemetry.update();
     }
 
@@ -333,6 +338,22 @@ public abstract class BioBuzzScoreAuto extends OpMode {
             complete(pickupIndex < RED_PICKUPS.length
                     ? "Done (not enough time for another cycle)" : "Done (all pickups used)");
         }
+    }
+
+    /** Sends the robot, the key points and the turret aim line to the Panels field view. */
+    private void drawField(Pose pose) {
+        int n = RED_PICKUPS.length + 2;
+        double[][] marks = new double[n][3];
+        Pose start = startPose();
+        marks[0] = new double[]{start.x(), start.y(), 0};
+        for (int i = 0; i < RED_PICKUPS.length; i++) {
+            Pose p = pickupPose(i);
+            marks[1 + i] = new double[]{p.x(), p.y(), 1};
+        }
+        Pose park = parkPose();
+        marks[n - 1] = new double[]{park.x(), park.y(), 2};
+        double aimWorld = Math.atan2(FIELD_CENTER_Y - pose.y(), FIELD_CENTER_X - pose.x());
+        PanelsView.draw(pose.x(), pose.y(), pose.heading(), aimWorld, marks);
     }
 
     private double timeLeft() {
