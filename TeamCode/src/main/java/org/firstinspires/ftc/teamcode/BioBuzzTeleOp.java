@@ -203,7 +203,7 @@ public abstract class BioBuzzTeleOp extends LinearOpMode {
     // --- AIM TEST MODE ---
     // true: ONLY the drive and the turret auto-aim run. The shooter and intake stay OFF, so
     // you can test the Limelight + turret on their own. Set to false for normal driving.
-    private static final boolean AIM_TEST_MODE = true;
+    private static final boolean AIM_TEST_MODE = false;
 
     // ----------------------------------------------------------------------------------
     // 2. HARDWARE AND STATE
