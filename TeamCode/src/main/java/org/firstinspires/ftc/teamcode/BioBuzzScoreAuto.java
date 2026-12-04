@@ -58,7 +58,7 @@ public abstract class BioBuzzScoreAuto extends OpMode {
     // 1. FIELD POSES (inches, degrees). RED values; BLUE is RED rotated 180 deg about the
     //    field center (72, 72), where the hive is.
     // ----------------------------------------------------------------------------------
-    private static final double[] RED_START = {9.0, 72.0, 0.0};
+    static final double[] RED_START = {9.0, 72.0, 0.0};
 
     /**
      * Where to pick up more pollen, in order. Each is {x, y, heading}. The robot shoots from
@@ -68,13 +68,13 @@ public abstract class BioBuzzScoreAuto extends OpMode {
      * Localization Test (or this auto's telemetry), and type it here. To add a FLOWER or
      * more spots, add more rows (they run in order, as long as time allows).
      */
-    private static final double[][] RED_PICKUPS = {
+    static final double[][] RED_PICKUPS = {
             {24.0, 48.0, 0.0},
     };
 
     // Park in the LOADING ZONE (5 pts). TODO: measure its location, then set PARK_ENABLED = true.
-    private static final boolean PARK_ENABLED = false;
-    private static final double[] RED_PARK = {9.0, 72.0, 0.0};   // placeholder = start
+    static final boolean PARK_ENABLED = false;
+    static final double[] RED_PARK = {9.0, 72.0, 0.0};   // placeholder = start
 
     private static final double FIELD_CENTER_X = 72.0;
     private static final double FIELD_CENTER_Y = 72.0;
@@ -84,19 +84,19 @@ public abstract class BioBuzzScoreAuto extends OpMode {
     // 2. SETTINGS - tune on the field.
     // ----------------------------------------------------------------------------------
     // How long each volley feeds pollen into the shooter. TODO: time how long 4 balls take.
-    private static final double FEED_SECONDS = 3.0;
+    static final double FEED_SECONDS = 3.0;
     private static final double FEED_POWER = 1.0;
     private static final boolean FEED_OUTER_TOO = true;
     private static final double INTAKE_POWER = 0.8;
-    private static final double COLLECT_SECONDS = 1.5;       // pause at the pickup, intake on
+    static final double COLLECT_SECONDS = 1.5;       // pause at the pickup, intake on
     private static final double SPINUP_TIMEOUT_SECONDS = 2.5;  // shoot anyway after this
     // Seconds that must still be left to START a pickup cycle (drive + collect + feed).
-    private static final double CYCLE_RESERVE_SECONDS = 8.0;
+    static final double CYCLE_RESERVE_SECONDS = 8.0;
     // Extra seconds kept for the park drive when parking is on.
-    private static final double PARK_RESERVE_SECONDS = 4.0;
+    static final double PARK_RESERVE_SECONDS = 4.0;
     private static final double PATH_START_GRACE_SECONDS = 0.5;
     private static final double PATH_TIMEOUT_SECONDS = 10.0;
-    private static final double AUTO_TOTAL_SECONDS = 29.0;    // stop everything before 30 s
+    static final double AUTO_TOTAL_SECONDS = 29.0;    // stop everything before 30 s
 
     // Shooter. Table: distance to the hive in METERS -> RPM. Same placeholder numbers as the
     // TeleOp; TODO: replace both with measured values. Here the distance comes from the robot
